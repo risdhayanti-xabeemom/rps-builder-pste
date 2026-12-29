@@ -2148,13 +2148,7 @@ def main() -> None:
 
     OUTPUT_DIR.mkdir(exist_ok=True)
     with st.sidebar:
-        menu = st.radio("Menu", ["Penyusun RPS", "Rangkuman CPL dan CPMK", "Panel Dosen"])
-    if menu == "Panel Dosen":
-        from panel_dosen import render_panel_dosen
-
-        render_panel_dosen()
-        return
-    with st.sidebar:
+        menu = st.radio("Menu", ["Penyusun RPS", "Rangkuman CPL dan CPMK"])
         st.header("Input")
         program = st.selectbox(
             "Jenjang / master kurikulum",
