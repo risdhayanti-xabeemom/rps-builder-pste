@@ -32,6 +32,29 @@ Aplikasi Streamlit untuk menyusun RPS berbasis OBE dari master kurikulum Excel d
   - RPS Excel;
   - laporan validasi CSV.
 
+## Panel Dosen
+
+Menu **Panel Dosen** (sidebar) berisi rekap kelas dan CPMK dengan rubrik 0–4, DPA, dan bimbingan proyek akhir D3/D4. Kelas dibuat dari master RPS: dosen memilih mata kuliah, CPMK dan bobot terisi otomatis, lalu dosen mencocokkan bobot CPMK ke komponen penilaian.
+
+- Kode: `panel_dosen.py` dan `panel_dosen/index.html` (satu berkas, katalog RPS tertanam; perbarui katalog dengan `tools/export_panel_catalog.py`).
+- Tanpa konfigurasi, data tersimpan di peramban tiap dosen; cadangan lewat berkas JSON.
+- Dengan Supabase, dosen masuk dengan email dan data tersimpan di cloud per akun (dilindungi RLS).
+
+### Mengaktifkan Supabase
+
+1. Buat proyek di supabase.com, lalu jalankan `supabase/schema.sql` di SQL Editor.
+2. Authentication → Providers → Email aktif. Untuk percobaan cepat, matikan *Confirm email*.
+3. Settings → API: salin **Project URL** dan **anon public key**.
+4. Streamlit Community Cloud → app → Settings → Secrets:
+
+```toml
+[supabase]
+url = "https://xxxx.supabase.co"
+anon_key = "eyJ..."
+```
+
+Jangan memakai `service_role key`. Hanya anon key yang dipakai, dan RLS membatasi tiap akun pada barisnya sendiri.
+
 ## Struktur
 
 ```text
